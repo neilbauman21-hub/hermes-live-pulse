@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hermes Live Pulse — autonomous agent dashboard</title>
+<style>
+  :root{
+    --bg:#0b0e14; --panel:#12161f; --panel2:#0f131b; --border:#1e2532;
+    --text:#e6edf3; --muted:#8b949e; --hn:#ff7a1a; --gh:#a371f7; --cr:#3fb950;
+    --up:#3fb950; --down:#f85149;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;padding:32px 28px;min-height:100vh}
+  header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px}
+  h1{font-size:26px;font-weight:800;letter-spacing:-0.5px}
+  h1 .dot{color:var(--cr);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+  .ts{color:var(--muted);font-size:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .sub{color:var(--muted);font-size:13px;margin-bottom:24px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:1100px){.grid{grid-template-columns:1fr}}
+  .panel{background:var(--panel);border:1px solid var(--border);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+  .phead{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;background:var(--panel2)}
+  .phead .tag{font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;letter-spacing:.5px}
+  .phead h2{font-size:15px;font-weight:700}
+  .pbody{padding:8px 0;flex:1}
+  .item{padding:10px 18px;border-bottom:1px solid #161c27;display:flex;gap:12px;align-items:flex-start}
+  .item:last-child{border-bottom:none}
+  .rank{font-size:12px;font-weight:800;color:var(--muted);min-width:18px;text-align:center;margin-top:2px}
+  .item a{color:var(--text);text-decoration:none;font-size:13.5px;line-height:1.4;display:block}
+  .item a:hover{color:var(--gh)}
+  .meta{font-size:11px;color:var(--muted);margin-top:3px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .meta b{color:var(--text)}
+  .score{color:var(--hn);font-weight:700}
+  .stars{color:var(--gh);font-weight:700}
+  .chg-up{color:var(--up);font-weight:700}
+  .chg-down{color:var(--down);font-weight:700}
+  .crypto-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .cname{font-size:13.5px;font-weight:600}
+  .csym{color:var(--muted);font-size:11px;font-family:ui-monospace,Menlo,monospace;margin-left:4px}
+  .cprice{font-size:13px;font-family:ui-monospace,Menlo,monospace}
+  .cchg{font-size:11.5px;font-family:ui-monospace,Menlo,monospace;text-align:right;min-width:52px}
+  .cright{display:flex;align-items:center;gap:8px}
+  .foot{margin-top:20px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .badge{color:var(--cr)}
+</style>
+</head>
+<body>
+  <header>
+    <h1><span class="dot">●</span> HERMES LIVE PULSE</h1>
+    <div class="ts">FETCHED: 2026-07-30 18:30 PT</div>
+  </header>
+  <div class="sub">Generated autonomously by Hermes — 3 parallel data pulls (Hacker News API · GitHub Search API · CoinGecko), zero human input.</div>
+
+  <div class="grid">
+    <!-- HACKER NEWS -->
+    <div class="panel">
+      <div class="phead"><span class="tag" style="background:#2d1a08;color:var(--hn)">Y</span><h2>Hacker News · Top 10</h2></div>
+      <div class="pbody">
+        <div class="item"><div class="rank">1</div><div><a href="https://krebsonsecurity.com/2026/07/read-this-before-you-buy-that-tv-streaming-stick/">Read this before you buy that TV streaming stick</a><div class="meta"><span class="score">▲ 556</span> · 329 comments</div></div></div>
+        <div class="item"><div class="rank">2</div><div><a href="https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/">Gemini Robotics 2 brings whole body intelligence to robots</a><div class="meta"><span class="score">▲ 474</span> · 394 comments</div></div></div>
+        <div class="item"><div class="rank">3</div><div><a href="https://github.blog/changelog/2026-07-30-stacked-pull-requests-are-now-in-public-preview/">Stacked PRs are now live on GitHub</a><div class="meta"><span class="score">▲ 460</span> · 161 comments</div></div></div>
+        <div class="item"><div class="rank">4</div><div><a href="https://github.com/AminBlg/SimpleEnglish">Agent Skill to Force Docs in ASD-STE100 Simplified Technical English</a><div class="meta"><span class="score">▲ 194</span> · 70 comments</div></div></div>
+        <div class="item"><div class="rank">5</div><div><a href="https://chriscoyier.net/2026/07/30/codepen-2-0/">CodePen 2.0</a><div class="meta"><span class="score">▲ 126</span> · 36 comments</div></div></div>
+        <div class="item"><div class="rank">6</div><div><a href="https://blog.jim-nielsen.com/2026/ai-aesthetic/">The AI Aesthetic</a><div class="meta"><span class="score">▲ 89</span> · 48 comments</div></div></div>
+        <div class="item"><div class="rank">7</div><div><a href="https://geospatialml.com/posts/reviewing-ai-slop/">I flagged two research papers for fake authors and both were accepted as orals</a><div class="meta"><span class="score">▲ 78</span> · 27 comments</div></div></div>
+        <div class="item"><div class="rank">8</div><div><a href="https://gizmodo.com/this-viral-data-center-sounds-like-satans-buzzsaw-2000791122">Destroying a Community with a Gigantic "Clogged Vacuum Cleaner"</a><div class="meta"><span class="score">▲ 52</span> · 20 comments</div></div></div>
+        <div class="item"><div class="rank">9</div><div><a href="https://rune.build/blog/rune-1-1-release">Rune 1.1: adds Python, an Emacs editor, a symbol index and is now free</a><div class="meta"><span class="score">▲ 44</span> · 13 comments</div></div></div>
+        <div class="item"><div class="rank">10</div><div><a href="https://buttondown.com/theswordandthesandwich/archive/the-best-american-grilled-cheese-sandwich-essay/">The American Grilled Cheese Sandwich Essay (2024)</a><div class="meta"><span class="score">▲ 11</span> · 1 comment</div></div></div>
+      </div>
+    </div>
+
+    <!-- GITHUB -->
+    <div class="panel">
+      <div class="phead"><span class="tag" style="background:#241a38;color:var(--gh)">◇</span><h2>GitHub · Trending (7d)</h2></div>
+      <div class="pbody">
+        <div class="item"><div class="rank">1</div><div><a href="https://github.com/MoonshotAI/Kimi-K3">MoonshotAI/Kimi-K3</a><div class="meta"><span class="stars">★ 7,537</span> · Open Frontier Intelligence</div></div></div>
+        <div class="item"><div class="rank">2</div><div><a href="https://github.com/digimata/quill">digimata/quill</a><div class="meta"><span class="stars">★ 2,440</span> · Swift · Ultra-minimalist macOS recording + transcription</div></div></div>
+        <div class="item"><div class="rank">3</div><div><a href="https://github.com/mshumer/Claude-of-Duty">mshumer/Claude-of-Duty</a><div class="meta"><span class="stars">★ 2,405</span> · JavaScript · A CoD-quality FPS in Three.js from a single prompt</div></div></div>
+        <div class="item"><div class="rank">4</div><div><a href="https://github.com/mikiarlo3/ai-copywriter">mikiarlo3/ai-copywriter</a><div class="meta"><span class="stars">★ 988</span> · Python · AI copywriter w/ human tone</div></div></div>
+        <div class="item"><div class="rank">5</div><div><a href="https://github.com/VictorTaelin/OptMem">VictorTaelin/OptMem</a><div class="meta"><span class="stars">★ 933</span> · Python · Permanent memory for AI agents (426-token prompt)</div></div></div>
+        <div class="item"><div class="rank">6</div><div><a href="https://github.com/MoonshotAI/MoonEP">MoonshotAI/MoonEP</a><div class="meta"><span class="stars">★ 928</span> · Python · Expert Parallelism via Dynamic Redundant Experts</div></div></div>
+        <div class="item"><div class="rank">7</div><div><a href="https://github.com/xikhar/persona">xikhar/persona</a><div class="meta"><span class="stars">★ 673</span> · JavaScript · Real-time voice to life</div></div></div>
+        <div class="item"><div class="rank">8</div><div><a href="https://github.com/0xwilliamortiz/ponytail-improved">0xwilliamortiz/ponytail-improved</a><div class="meta"><span class="stars">★ 564</span> · JavaScript · Think like the laziest senior dev</div></div></div>
+        <div class="item"><div class="rank">9</div><div><a href="https://github.com/0xwilliamortiz/openclaude-improved">0xwilliamortiz/openclaude-improved</a><div class="meta"><span class="stars">★ 562</span> · TypeScript · runs anywhere, uses anything</div></div></div>
+        <div class="item"><div class="rank">10</div><div><a href="https://github.com/mikehasa/agentacct">mikehasa/agentacct</a><div class="meta"><span class="stars">★ 538</span> · Python · See what your coding agents did & what it cost</div></div></div>
+      </div>
+    </div>
+
+    <!-- CRYPTO -->
+    <div class="panel">
+      <div class="phead"><span class="tag" style="background:#0e2a15;color:var(--cr)">₿</span><h2>Crypto · Top 10 by MCap</h2></div>
+      <div class="pbody">
+        <div class="item"><div class="rank">1</div><div class="crypto-row" style="flex:1"><div class="cname">Bitcoin<span class="csym">BTC</span></div><div class="cright"><div class="cprice">$65,120.00</div><div class="cchg chg-up">+1.1%</div></div></div></div>
+        <div class="item"><div class="rank">2</div><div class="crypto-row" style="flex:1"><div class="cname">Ethereum<span class="csym">ETH</span></div><div class="cright"><div class="cprice">$1,928.28</div><div class="cchg chg-up">+0.3%</div></div></div></div>
+        <div class="item"><div class="rank">3</div><div class="crypto-row" style="flex:1"><div class="cname">Tether<span class="csym">USDT</span></div><div class="cright"><div class="cprice">$1.00</div><div class="cchg" style="color:var(--muted)">0.0%</div></div></div></div>
+        <div class="item"><div class="rank">4</div><div class="crypto-row" style="flex:1"><div class="cname">BNB<span class="csym">BNB</span></div><div class="cright"><div class="cprice">$592.37</div><div class="cchg chg-up">+3.3%</div></div></div></div>
+        <div class="item"><div class="rank">5</div><div class="crypto-row" style="flex:1"><div class="cname">USDC<span class="csym">USDC</span></div><div class="cright"><div class="cprice">$1.00</div><div class="cchg" style="color:var(--muted)">0.0%</div></div></div></div>
+        <div class="item"><div class="rank">6</div><div class="crypto-row" style="flex:1"><div class="cname">XRP<span class="csym">XRP</span></div><div class="cright"><div class="cprice">$1.09</div><div class="cchg chg-up">+0.8%</div></div></div></div>
+        <div class="item"><div class="rank">7</div><div class="crypto-row" style="flex:1"><div class="cname">Solana<span class="csym">SOL</span></div><div class="cright"><div class="cprice">$75.03</div><div class="cchg chg-up">+1.1%</div></div></div></div>
+        <div class="item"><div class="rank">8</div><div class="crypto-row" style="flex:1"><div class="cname">TRON<span class="csym">TRX</span></div><div class="cright"><div class="cprice">$0.33</div><div class="cchg chg-up">+0.9%</div></div></div></div>
+        <div class="item"><div class="rank">9</div><div class="crypto-row" style="flex:1"><div class="cname">WhiteBIT Coin<span class="csym">WBT</span></div><div class="cright"><div class="cprice">$56.79</div><div class="cchg chg-up">+0.9%</div></div></div></div>
+        <div class="item"><div class="rank">10</div><div class="crypto-row" style="flex:1"><div class="cname">Figure Heloc<span class="csym">FIGR_HELOC</span></div><div class="cright"><div class="cprice">$1.04</div><div class="cchg chg-up">+3.1%</div></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span><span class="badge">●</span> GENERATED AUTONOMOUSLY BY HERMES — NO HUMAN INPUT</span>
+    <span>sources: news.ycombinator.com · api.github.com · coingecko.com</span>
+  </div>
+</body>
+</html>
